@@ -82,7 +82,7 @@ body {
     border-bottom-left-radius: 8px;
     border-bottom-right-radius: 8px;
     pointer-events: none;
-    z-index: 5;
+    z-index: 6;
 }
 
 .letter {
@@ -246,7 +246,7 @@ body {
     top: 90px;
     left: 0;
     right: 0;
-    z-index: 4;
+    z-index: 5;
     pointer-events: none;
 }
 
