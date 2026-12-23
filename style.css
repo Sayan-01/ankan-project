@@ -1,367 +1,350 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    margin: 0;
-    padding: 20px 15px;
-    box-sizing: border-box;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
-    font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  background: radial-gradient(circle at center, #2d1436, #100414);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+  color: #fff;
+  user-select: none;
 }
 
-.valentine {
-    text-align: center;
-    font-family: 'Caveat', cursive;
-    color: #4a1525;
-    font-size: 38px;
-    margin-top: 10px;
-    margin-bottom: 30px;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+/* ওপরের মেসেজ (প্রথমে লুকানো থাকবে) */
+.message {
+  text-align: center;
+  z-index: 10;
+  margin-bottom: 15px;
+  padding: 0 20px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  pointer-events: none;
 }
 
-@media (max-width: 480px) {
-    .valentine {
-        font-size: 30px;
-        margin-bottom: 20px;
-    }
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.envelope-wrapper {
-    margin-top: 20px;
+h1 {
+  font-size: 2.5rem;
+  color: #ffb3c6;
+  text-shadow: 0 0 18px rgba(255, 117, 143, 0.85);
+  margin-bottom: 6px;
 }
 
-#envelope {
-    position: relative;
-    height: 180px;
-    width: 280px;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    margin-left: auto;
-    margin-right: auto;
-    background-color: #ff2a22;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    transform: scale(1.3);
-    transition: transform 0.3s ease;
+.message p {
+  font-size: 1.1rem;
+  color: #ffe5ec;
+  font-style: italic;
 }
 
-@media (max-width: 480px) {
-    #envelope {
-        transform: scale(1.05);
-    }
+/* ক্লিক করার নির্দেশনা */
+.hint {
+  position: absolute;
+  bottom: 40px;
+  font-size: 1rem;
+  color: #ffccd5;
+  letter-spacing: 1px;
+  animation: pulse 1.5s infinite;
+  z-index: 10;
+  transition: opacity 0.5s ease;
 }
 
-#envelope:hover {
-    cursor: pointer;
+.hint.hide {
+  opacity: 0;
+  pointer-events: none;
 }
 
-.front {
-    position: absolute;
-    width: 0;
-    height: 0;
-    z-index: 3;
-    pointer-events: none;
+/* বোকে কন্টেইনার */
+.bouquet {
+  position: relative;
+  width: 340px;
+  height: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 0.3s ease;
 }
 
-.flap {
-    border-top: 98px solid #ff2a22;
-    border-left: 140px solid transparent;
-    border-right: 140px solid transparent;
-    border-bottom: 82px solid transparent;
-    transform-origin: top;
-    pointer-events: none;
+.bouquet:hover {
+  transform: scale(1.03);
 }
 
-.pocket {
-    border-left: 140px solid #ff748d;
-    border-right: 140px solid #ff748d;
-    border-bottom: 90px solid #ff98a7;
-    border-top: 90px solid transparent;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    pointer-events: none;
-    z-index: 6;
+.bouquet.open {
+  cursor: default;
+  animation: sway 4s ease-in-out infinite alternate 1.5s;
 }
 
-.letter {
-    position: relative;
-    background-color: #ffffff;
-    width: 90%;
-    height: 90%;
-    top: 5%;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-    margin-left: auto;
-    margin-right: auto;
-    overflow-y: auto;
-    overflow-x: hidden;
-    box-sizing: border-box;
-    padding: 20px 18px 25px 18px;
-    scrollbar-width: thin;
-    scrollbar-color: #ff85a2 #fff0f3;
-    pointer-events: auto;
+/* র‍্যাপিং পেপার ও ফিতে */
+.wrap-back {
+  position: absolute;
+  bottom: 25px;
+  width: 190px;
+  height: 210px;
+  background: #ff8fa3;
+  clip-path: polygon(10% 0%, 90% 0%, 65% 100%, 35% 100%);
+  z-index: 1;
 }
 
-
-.letter::-webkit-scrollbar {
-    width: 6px;
+.wrap-front {
+  position: absolute;
+  bottom: 15px;
+  width: 0;
+  height: 0;
+  border-left: 85px solid transparent;
+  border-right: 85px solid transparent;
+  border-top: 175px solid #ffccd5;
+  z-index: 5;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
 }
 
-.letter::-webkit-scrollbar-track {
-    background: #fff0f3;
-    border-radius: 10px;
+.ribbon {
+  position: absolute;
+  bottom: 70px;
+  width: 50px;
+  height: 20px;
+  background: #e63946;
+  border-radius: 10px;
+  z-index: 6;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
 }
 
-.letter::-webkit-scrollbar-thumb {
-    background: #ff85a2;
-    border-radius: 10px;
+/* ফুলের অংশ (প্রথমে নিচে ও ছোট হয়ে বোকের ভেতরে লুকানো থাকবে) */
+.flowers-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+  transform: translateY(115px) scale(0.45);
+  opacity: 0;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+  pointer-events: none;
 }
 
-.letter::-webkit-scrollbar-thumb:hover {
-    background: #ff477e;
+/* ক্লিক করার পর ফুলগুলো ওপরে উঠে আসবে */
+.bouquet.open .flowers-container {
+  transform: translateY(0) scale(1);
+  opacity: 1;
 }
 
-.letter:after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    pointer-events: none;
+/* ডাঁটা (Stems) */
+.stem {
+  position: absolute;
+  bottom: 70px;
+  width: 6px;
+  background: linear-gradient(to top, #1b4332, #52b788);
+  border-radius: 5px;
+  transform-origin: bottom center;
+  z-index: 2;
 }
 
-.words {
-    position: relative;
-    width: 100%;
-    box-sizing: border-box;
-    font-size: 13px;
-    font-family: 'Poppins', sans-serif;
-    line-height: 1.65;
-    color: #3d2b2e;
+.s1 { height: 225px; transform: rotate(0deg); }
+.s2 { height: 195px; transform: rotate(-22deg); }
+.s3 { height: 195px; transform: rotate(22deg); }
+.s4 { height: 170px; transform: rotate(-12deg); }
+.s5 { height: 170px; transform: rotate(12deg); }
+.s6 { height: 145px; transform: rotate(-5deg); }
+.s7 { height: 145px; transform: rotate(5deg); }
+
+.flower {
+  position: absolute;
+  z-index: 4;
 }
 
-.words p {
-    margin: 0 0 12px 0;
-    word-break: break-word;
+/* ১. সূর্যমুখী (Sunflower) */
+.sunflower {
+  width: 85px;
+  height: 85px;
+  top: 45px;
+  left: 127px;
+}
+.sf-petal {
+  position: absolute;
+  width: 16px;
+  height: 40px;
+  background: linear-gradient(to top, #fb8500, #ffb703);
+  border-radius: 50%;
+  top: 2px;
+  left: 34.5px;
+  transform-origin: 50% 40px;
+  transform: rotate(var(--r));
+}
+.sf-center {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(#582f0e, #331800);
+  border-radius: 50%;
+  top: 24.5px;
+  left: 24.5px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+  z-index: 2;
 }
 
-.words .greeting {
-    font-family: 'Caveat', cursive;
-    font-size: 22px;
-    font-weight: 700;
-    color: #d81b60;
-    margin-bottom: 12px;
-    line-height: 1.3;
+/* ২. গোলাপি লিলি (Pink Lily) */
+.lily {
+  width: 80px;
+  height: 80px;
+}
+.lily-left { top: 85px; left: 48px; }
+.lily-right { top: 85px; left: 212px; }
+
+.l-petal {
+  position: absolute;
+  width: 22px;
+  height: 42px;
+  background: linear-gradient(to top, #ff4d6d, #ffccd5);
+  border-radius: 50% 50% 20% 20%;
+  top: 0;
+  left: 29px;
+  transform-origin: 50% 40px;
+  transform: rotate(var(--r));
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.l-center {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #ffd166;
+  border-radius: 50%;
+  top: 34px;
+  left: 34px;
+  z-index: 2;
 }
 
-.words .intro {
-    font-style: italic;
-    color: #555;
-    margin-bottom: 16px;
-    background-color: #fff5f7;
-    padding: 8px 10px;
-    border-left: 3px solid #ff748d;
-    border-radius: 4px;
+/* ৩. টিউলিপ (Tulip) */
+.tulip {
+  width: 48px;
+  height: 58px;
+}
+.tulip-purple { top: 125px; left: 95px; }
+.tulip-peach { top: 125px; left: 195px; }
+
+.t-left, .t-right, .t-mid {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 35% 35%;
+}
+.t-left {
+  width: 26px;
+  height: 48px;
+  left: 2px;
+  transform: rotate(-14deg);
+}
+.t-right {
+  width: 26px;
+  height: 48px;
+  right: 2px;
+  transform: rotate(14deg);
+}
+.t-mid {
+  width: 28px;
+  height: 54px;
+  left: 10px;
+  z-index: 2;
 }
 
-.words .subheading {
-    font-family: 'Caveat', cursive;
-    font-size: 20px;
-    font-weight: 700;
-    color: #e91e63;
-    margin-top: 18px;
-    margin-bottom: 8px;
+.tulip-purple .t-left, .tulip-purple .t-right { background: #7b2cbf; }
+.tulip-purple .t-mid { background: #9d4edd; }
+
+.tulip-peach .t-left, .tulip-peach .t-right { background: #f3722c; }
+.tulip-peach .t-mid { background: #f8961e; }
+
+/* ৪. লাল গোলাপ (Red Rose) */
+.rose {
+  width: 68px;
+  height: 68px;
+}
+.rose-left { top: 145px; left: 112px; }
+.rose-right { top: 145px; left: 162px; }
+
+.r-outer {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  background: #9e0028;
+  border-radius: 50% 45% 55% 48%;
+  top: 2px;
+  left: 2px;
+  box-shadow: inset 0 0 10px #590016;
+}
+.r-mid {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  background: #d90429;
+  border-radius: 45% 55% 48% 52%;
+  top: 11px;
+  left: 11px;
+  transform: rotate(35deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+.r-inner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: #ef233c;
+  border-radius: 50% 40% 50% 45%;
+  top: 21px;
+  left: 21px;
+  transform: rotate(70deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
 }
 
-.words .apology {
-    font-weight: 500;
-    color: #c2185b;
-    margin-top: 16px;
+/* তারা (Stars) অ্যানিমেশন স্টাইল */
+.star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  animation: starBurst ease-out forwards;
 }
 
-.words .love-note {
-    font-family: 'Caveat', cursive;
-    font-size: 22px;
-    font-weight: 700;
-    color: #d81b60;
-    margin-top: 12px;
-    margin-bottom: 18px;
+.bg-twinkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff, 0 0 15px #ffd166;
+  pointer-events: none;
+  animation: twinkle 2s infinite alternate ease-in-out;
 }
 
-.signature {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    margin-top: 20px;
-    padding-top: 12px;
-    border-top: 1px dashed #ffccd5;
+/* কী-ফ্রেম অ্যানিমেশন */
+@keyframes sway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
 }
 
-.salutation {
-    font-family: 'Caveat', cursive;
-    font-size: 18px;
-    color: #666;
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.06); opacity: 1; }
 }
 
-.sender-name {
-    font-family: 'Caveat', cursive;
-    font-size: 24px;
-    font-weight: 700;
-    color: #d81b60;
-}
-
-.open .flap {
-    transform: rotatex(180deg);
-    transition: transform 0.4s ease, z-index 0.6s;
-    z-index: 1;
-}
-
-.close .flap {
-    transform: rotatex(0deg);
-    transition: transform 0.4s 0.6s ease, z-index 1s;
-    z-index: 5;
-}
-
-.open .letter {
-    transform: translatey(-180px);
-    height: 280px;
-    transition: transform 0.5s 0.5s ease, height 0.5s 0.5s ease, z-index 0.8s;
-    z-index: 4;
-    padding-bottom: 80px;
-}
-
-.close .letter {
-    transform: translatey(0deg);
-    height: 90%;
-    transition: transform 0.4s ease, height 0.4s ease, z-index 0.8s;
-    z-index: 1;
-}
-
-
-.hearts {
-    position: absolute;
-    top: 90px;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    pointer-events: none;
-}
-
-.heart {
-    position: absolute;
-    bottom: 0;
-    right: 10%;
-    cursor: none;
-    pointer-events: none;
-}
-
-
-.heart:before, .heart:after {
-    position: absolute;
-    content: "";
-    background: #d00000;
-    width: 50px;
-    height: 80px;
-    left: 50px;
-    top: 0;
-    border-radius: 50px 50px 0 0;
-    transform: rotate(-45deg);
-    transform-origin: 0 100%;
-}
-
-.heart:after {
-    left: 0;
-    transform: rotate(45deg);
-    transform-origin: 100% 100%;
-}
-
-.close .heart {
+@keyframes starBurst {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(360deg);
     opacity: 0;
-    animation: none;
+  }
 }
 
-.a1 {
-    left: 20%;
-    transform: scale(0.6);
-    opacity: 1;
-    animation: slideUp 4s linear 1, sideSway 2s ease-in-out 4 alternate;
-    animation-fill-mode: forwards;
-    animation-delay: 0.7s;
-}
-
-.a2 {
-    left: 55%;
-    transform: scale(1);
-    opacity: 1;
-    animation: slideUp 5s linear 1, sideSway 4s ease-in-out 2 alternate;
-    animation-fill-mode: forwards;
-    animation-delay: 0.7s;
-}
-
-.a3 {
-    left: 10%;
-    transform: scale(0.8);
-    opacity: 1;
-    animation: slideUp 7s linear 1, sideSway 2s ease-in-out 6 alternate;
-    animation-fill-mode: forwards;
-    animation-delay: 0.7s;
-}
-
-@keyframes slideUp {
-    0% {
-        top: 0;
-    }
-    100% {
-        top: -600px;
-    }
-}
-
-@keyframes sideSway {
-    0% {
-        margin-left: 0px;
-    }
-    100% {
-        margin-left: 50px;
-    }
-}
-
-.reset {
-    text-align: center;
-    margin-top: 60px;
-}
-
-@media (max-width: 480px) {
-    .reset {
-        margin-top: 40px;
-    }
-}
-
-.reset button {
-    font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-    transition: all 0.25s ease;
-    background-color: #ffffff;
-    border: 2px solid #ff477e;
-    border-radius: 25px;
-    color: #ff477e;
-    display: inline-block;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 10px 12px;
-    padding: 10px 18px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(255, 71, 126, 0.2);
-    outline: none;
-    min-width: 120px;
-}
-
-.reset button:hover {
-    background-color: #ff477e;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(255, 71, 126, 0.35);
+@keyframes twinkle {
+  0% { opacity: 0.2; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.4); }
 }
