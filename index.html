@@ -1,84 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
-        <title>Virtual Valentine's Day Card</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For bby💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        <!-- Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <div class="message" id="messageBox">
+    <h1>For bby💗</h1>
+    <p>"A mix of my favorite flowers, for my favorite person."</p>
+  </div>
 
-        <!-- Style CSS -->
-        <link rel="stylesheet" href="./style.css">
-    </head>
-    <body>
-        <h1 class="valentine">Hii, my dear bestuu frendu, here's your gift! 💖</h1>
-        <div class="envelope-wrapper">
-            <div id="envelope" class="close">
-                <div class="front flap"></div>
-                <div class="front pocket"></div>
-                <div class="letter">
-                    <div class="words">
-                        <p class="greeting">Hello,<br>Dudu here ☺️</p>
-                        <p class="intro">Khub mon diye nijer bhetorer feelings diye sob likhechi shanto mon a thanda hoy bose porbe 🫂❤️‍🩹</p>
+  <p class="hint" id="hintText">✨ Tap the bouquet to open ✨</p>
 
-                        <p class="subheading">Pata hai?</p>
+  <div class="bouquet" id="bouquet">
+    <!-- পেছনের র‍্যাপিং পেপার -->
+    <div class="wrap-back"></div>
 
-                        <p>Kabhi kabhi mujhe khud samajh nahi aata ki tum mere liye itne special kaise ban gaye. ❤️‍🩹</p>
+    <!-- ফুলের ডাঁটা ও ফুল (প্রথমে ভেতরে লুকানো থাকবে) -->
+    <div class="flowers-container" id="flowersContainer">
+      
+      <!-- ডাঁটা (Stems) -->
+      <div class="stem s1"></div>
+      <div class="stem s2"></div>
+      <div class="stem s3"></div>
+      <div class="stem s4"></div>
+      <div class="stem s5"></div>
+      <div class="stem s6"></div>
+      <div class="stem s7"></div>
 
-                        <p>Shuru me tum bas ek normal person the, bilkul baki sabki tarah. But dheere dheere tum meri aadat ban gaye. 🥺</p>
+      <!-- ১. সূর্যমুখী (Sunflower) -->
+      <div class="flower sunflower">
+        <div class="sf-petal" style="--r: 0deg;"></div>
+        <div class="sf-petal" style="--r: 30deg;"></div>
+        <div class="sf-petal" style="--r: 60deg;"></div>
+        <div class="sf-petal" style="--r: 90deg;"></div>
+        <div class="sf-petal" style="--r: 120deg;"></div>
+        <div class="sf-petal" style="--r: 150deg;"></div>
+        <div class="sf-petal" style="--r: 180deg;"></div>
+        <div class="sf-petal" style="--r: 210deg;"></div>
+        <div class="sf-petal" style="--r: 240deg;"></div>
+        <div class="sf-petal" style="--r: 270deg;"></div>
+        <div class="sf-petal" style="--r: 300deg;"></div>
+        <div class="sf-petal" style="--r: 330deg;"></div>
+        <div class="sf-center"></div>
+      </div>
 
-                        <p>Ab aisa lagta hai jaise din adhura sa hota hai agar tumhare sath baat na ho, tumhari smile na dikhe, ya tumhara naam screen par na aaye. 💔</p>
+      <!-- ২. গোলাপি লিলি (Pink Lilies) -->
+      <div class="flower lily lily-left">
+        <div class="l-petal" style="--r: 0deg;"></div>
+        <div class="l-petal" style="--r: 60deg;"></div>
+        <div class="l-petal" style="--r: 120deg;"></div>
+        <div class="l-petal" style="--r: 180deg;"></div>
+        <div class="l-petal" style="--r: 240deg;"></div>
+        <div class="l-petal" style="--r: 300deg;"></div>
+        <div class="l-center"></div>
+      </div>
 
-                        <p>Tumhari har choti choti baat mujhe yaad reh jati hai. 👉🏼👈🏼</p>
+      <div class="flower lily lily-right">
+        <div class="l-petal" style="--r: 30deg;"></div>
+        <div class="l-petal" style="--r: 90deg;"></div>
+        <div class="l-petal" style="--r: 150deg;"></div>
+        <div class="l-petal" style="--r: 210deg;"></div>
+        <div class="l-petal" style="--r: 270deg;"></div>
+        <div class="l-petal" style="--r: 330deg;"></div>
+        <div class="l-center"></div>
+      </div>
 
-                        <p>Tumhara care karna, meri faltu baaton ko patiently sunna, bina reason mujhe hasa dena. 🤭</p>
+      <!-- ৩. টিউলিপ (Tulips) -->
+      <div class="flower tulip tulip-purple">
+        <div class="t-left"></div>
+        <div class="t-right"></div>
+        <div class="t-mid"></div>
+      </div>
 
-                        <p>Ye sab mere dil ke bahut close hai. 🫂</p>
+      <div class="flower tulip tulip-peach">
+        <div class="t-left"></div>
+        <div class="t-right"></div>
+        <div class="t-mid"></div>
+      </div>
 
-                        <p>Aur shayad tumhe kabhi realize bhi na ho ki tumne meri life ko kitna beautiful bana diya hai. 🌷</p>
+      <!-- ৪. লাল গোলাপ (Red Roses) -->
+      <div class="flower rose rose-left">
+        <div class="r-outer"></div>
+        <div class="r-mid"></div>
+        <div class="r-inner"></div>
+      </div>
 
-                        <p>Kabhi kabhi life bahut tiring lagti hai, sab kuch messed up sa lagta hai. But fir tumhara ek message sab kuch thoda better kar deti hai. 🫀</p>
+      <div class="flower rose rose-right">
+        <div class="r-outer"></div>
+        <div class="r-mid"></div>
+        <div class="r-inner"></div>
+      </div>
 
-                        <p>Jaise dil ko ek strange si peace mil jati hai. Tumhare saath baat karke lagta hai ki koi to hai jo genuinely jiske liye mai important huu. 🥺</p>
+    </div>
 
-                        <p>Bahut log aate hain life me, kuch time ke liye saath rete hain aur fir chale jate hain. But tum unme se nahi lagte. ❤️‍🩹</p>
+    <!-- সামনের র‍্যাপিং পেপার এবং ফিতে -->
+    <div class="wrap-front"></div>
+    <div class="ribbon"></div>
+  </div>
 
-                        <p>Tum wo feeling ho jise main lose nahi karna chahta. 🧿</p>
-
-                        <p>Tum sirf ek person nahi ho, tum mere comfort ho, mere happiness ho, aur mere life ka wo beautiful part ho jise main har situation me apne paas rakhna chahta hu. 💞</p>
-
-                        <p class="subheading">Aur pata hai sabse beautiful baat kya hai? 👀</p>
-
-                        <p>Mujhe tumhari perfect hona bhi zaroori nahi lagta. 💗</p>
-
-                        <p>Mujhe bas tum chahiye. Exactly the way you are. 🥺</p>
-
-                        <p class="apology">I'm really sorry for breaking a promise. 🫂💔</p>
-                        <p class="love-note">Love you mamma ❤️</p>
-
-                        <div class="signature">
-                            <span class="salutation">Yours,</span>
-                            <span class="sender-name">Pappa 🎀</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="hearts">
-                    <div class="heart a1"></div>
-                    <div class="heart a2"></div>
-                    <div class="heart a3"></div>
-                </div>
-            </div>
-        </div>
-        <div class="reset">
-            <button id="open">Open</button>
-            <button id="reset">opennnn!</button>
-        </div>
-        
-        <!-- Script JS -->
-        <script src="./script.js"></script>
-    </body>
+  <script src="script.js"></script>
+</body>
 </html>
