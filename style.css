@@ -1,350 +1,556 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  height: 100vh;
-  background: radial-gradient(circle at center, #2d1436, #100414);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  font-family: 'Georgia', serif;
-  color: #fff;
-  user-select: none;
+    min-height: 100svh;
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #fff7fa,
+        #fce1eb 60%,
+        #f4cadc
+    );
+    font-family: "DM Sans", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    color: #963c60;
 }
 
-/* ওপরের মেসেজ (প্রথমে লুকানো থাকবে) */
-.message {
-  text-align: center;
-  z-index: 10;
-  margin-bottom: 15px;
-  padding: 0 20px;
-  opacity: 0;
-  transform: translateY(-20px);
-  transition: opacity 1.2s ease, transform 1.2s ease;
-  pointer-events: none;
+button {
+    font: inherit;
+    cursor: pointer;
 }
 
-.message.show {
-  opacity: 1;
-  transform: translateY(0);
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 h1 {
-  font-size: 2.5rem;
-  color: #ffb3c6;
-  text-shadow: 0 0 18px rgba(255, 117, 143, 0.85);
-  margin-bottom: 6px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: clamp(32px, 9vw, 44px);
+    color: #a04468;
 }
 
-.message p {
-  font-size: 1.1rem;
-  color: #ffe5ec;
-  font-style: italic;
+.subtitle {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #b87991;
 }
 
-/* ক্লিক করার নির্দেশনা */
-.hint {
-  position: absolute;
-  bottom: 40px;
-  font-size: 1rem;
-  color: #ffccd5;
-  letter-spacing: 1px;
-  animation: pulse 1.5s infinite;
-  z-index: 10;
-  transition: opacity 0.5s ease;
-}
+/* Bouquet */
 
-.hint.hide {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* বোকে কন্টেইনার */
 .bouquet {
-  position: relative;
-  width: 340px;
-  height: 380px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  cursor: pointer;
-  transform-origin: bottom center;
-  transition: transform 0.3s ease;
+    position: relative;
+    width: min(340px, 100%);
+    aspect-ratio: 340 / 400;
+    display: block;
+    margin: 25px auto 0;
+    border: none;
+    background: transparent;
+    container-type: inline-size;
+    animation: float 4s ease-in-out infinite;
+    isolation: isolate;
 }
 
-.bouquet:hover {
-  transform: scale(1.03);
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
-.bouquet.open {
-  cursor: default;
-  animation: sway 4s ease-in-out infinite alternate 1.5s;
+.paper-back {
+    position: absolute;
+    inset: 30% 8% 4%;
+    background: linear-gradient(135deg, #d7a7b9, #f6dce4);
+    clip-path: polygon(
+        0 0, 50% 20%, 100% 0,
+        64% 100%, 36% 100%
+    );
+    z-index: 1;
 }
 
-/* র‍্যাপিং পেপার ও ফিতে */
-.wrap-back {
-  position: absolute;
-  bottom: 25px;
-  width: 190px;
-  height: 210px;
-  background: #ff8fa3;
-  clip-path: polygon(10% 0%, 90% 0%, 65% 100%, 35% 100%);
-  z-index: 1;
+.flower-group {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transition: transform 0.8s cubic-bezier(.18, 1.5, .5, 1);
 }
 
-.wrap-front {
-  position: absolute;
-  bottom: 15px;
-  width: 0;
-  height: 0;
-  border-left: 85px solid transparent;
-  border-right: 85px solid transparent;
-  border-top: 175px solid #ffccd5;
-  z-index: 5;
-  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+.bouquet.bloom .flower-group {
+    transform: translateY(-9%);
 }
 
-.ribbon {
-  position: absolute;
-  bottom: 70px;
-  width: 50px;
-  height: 20px;
-  background: #e63946;
-  border-radius: 10px;
-  z-index: 6;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
-}
+/* Stems */
 
-/* ফুলের অংশ (প্রথমে নিচে ও ছোট হয়ে বোকের ভেতরে লুকানো থাকবে) */
-.flowers-container {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  z-index: 3;
-  transform: translateY(115px) scale(0.45);
-  opacity: 0;
-  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-  pointer-events: none;
-}
-
-/* ক্লিক করার পর ফুলগুলো ওপরে উঠে আসবে */
-.bouquet.open .flowers-container {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-/* ডাঁটা (Stems) */
 .stem {
-  position: absolute;
-  bottom: 70px;
-  width: 6px;
-  background: linear-gradient(to top, #1b4332, #52b788);
-  border-radius: 5px;
-  transform-origin: bottom center;
-  z-index: 2;
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(90deg, #527a46, #8fae65);
+    border-radius: 10px;
+    transform-origin: top center;
 }
 
-.s1 { height: 225px; transform: rotate(0deg); }
-.s2 { height: 195px; transform: rotate(-22deg); }
-.s3 { height: 195px; transform: rotate(22deg); }
-.s4 { height: 170px; transform: rotate(-12deg); }
-.s5 { height: 170px; transform: rotate(12deg); }
-.s6 { height: 145px; transform: rotate(-5deg); }
-.s7 { height: 145px; transform: rotate(5deg); }
+.leaf {
+    position: absolute;
+    width: 30px;
+    height: 56px;
+    background: linear-gradient(135deg, #a5bb7d, #5d8a52);
+    border-radius: 0 100% 0 100%;
+    transform: rotate(-45deg);
+}
+
+.leaf.right {
+    transform: rotate(45deg) scaleX(-1);
+}
+
+/* Flowers */
 
 .flower {
-  position: absolute;
-  z-index: 4;
+    position: absolute;
+    width: 22cqw;
+    height: 22cqw;
+    transform: translate(-50%, -50%) rotate(var(--rotation));
+    transition: transform 0.75s cubic-bezier(.2, 1.65, .5, 1);
+    transition-delay: var(--delay);
+    filter: drop-shadow(0 4px 3px #924c6320);
 }
 
-/* ১. সূর্যমুখী (Sunflower) */
-.sunflower {
-  width: 85px;
-  height: 85px;
-  top: 45px;
-  left: 127px;
-}
-.sf-petal {
-  position: absolute;
-  width: 16px;
-  height: 40px;
-  background: linear-gradient(to top, #fb8500, #ffb703);
-  border-radius: 50%;
-  top: 2px;
-  left: 34.5px;
-  transform-origin: 50% 40px;
-  transform: rotate(var(--r));
-}
-.sf-center {
-  position: absolute;
-  width: 36px;
-  height: 36px;
-  background: radial-gradient(#582f0e, #331800);
-  border-radius: 50%;
-  top: 24.5px;
-  left: 24.5px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
-  z-index: 2;
+.bouquet.bloom .flower {
+    transform:
+        translate(-50%, -65%)
+        rotate(var(--rotation))
+        scale(1.15);
 }
 
-/* ২. গোলাপি লিলি (Pink Lily) */
-.lily {
-  width: 80px;
-  height: 80px;
-}
-.lily-left { top: 85px; left: 48px; }
-.lily-right { top: 85px; left: 212px; }
-
-.l-petal {
-  position: absolute;
-  width: 22px;
-  height: 42px;
-  background: linear-gradient(to top, #ff4d6d, #ffccd5);
-  border-radius: 50% 50% 20% 20%;
-  top: 0;
-  left: 29px;
-  transform-origin: 50% 40px;
-  transform: rotate(var(--r));
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-.l-center {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: #ffd166;
-  border-radius: 50%;
-  top: 34px;
-  left: 34px;
-  z-index: 2;
+.petal {
+    position: absolute;
+    display: block;
 }
 
-/* ৩. টিউলিপ (Tulip) */
-.tulip {
-  width: 48px;
-  height: 58px;
-}
-.tulip-purple { top: 125px; left: 95px; }
-.tulip-peach { top: 125px; left: 195px; }
+/* Tulips */
 
-.t-left, .t-right, .t-mid {
-  position: absolute;
-  bottom: 0;
-  border-radius: 50% 50% 35% 35%;
-}
-.t-left {
-  width: 26px;
-  height: 48px;
-  left: 2px;
-  transform: rotate(-14deg);
-}
-.t-right {
-  width: 26px;
-  height: 48px;
-  right: 2px;
-  transform: rotate(14deg);
-}
-.t-mid {
-  width: 28px;
-  height: 54px;
-  left: 10px;
-  z-index: 2;
+.tulip .petal {
+    bottom: 12%;
+    width: 44%;
+    height: 78%;
+    background: linear-gradient(160deg, var(--light), var(--dark));
+    border-radius: 65% 65% 40% 40%;
+    transform-origin: bottom center;
 }
 
-.tulip-purple .t-left, .tulip-purple .t-right { background: #7b2cbf; }
-.tulip-purple .t-mid { background: #9d4edd; }
-
-.tulip-peach .t-left, .tulip-peach .t-right { background: #f3722c; }
-.tulip-peach .t-mid { background: #f8961e; }
-
-/* ৪. লাল গোলাপ (Red Rose) */
-.rose {
-  width: 68px;
-  height: 68px;
-}
-.rose-left { top: 145px; left: 112px; }
-.rose-right { top: 145px; left: 162px; }
-
-.r-outer {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  background: #9e0028;
-  border-radius: 50% 45% 55% 48%;
-  top: 2px;
-  left: 2px;
-  box-shadow: inset 0 0 10px #590016;
-}
-.r-mid {
-  position: absolute;
-  width: 46px;
-  height: 46px;
-  background: #d90429;
-  border-radius: 45% 55% 48% 52%;
-  top: 11px;
-  left: 11px;
-  transform: rotate(35deg);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-}
-.r-inner {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  background: #ef233c;
-  border-radius: 50% 40% 50% 45%;
-  top: 21px;
-  left: 21px;
-  transform: rotate(70deg);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+.tulip .petal:nth-child(1) {
+    left: 10%;
+    transform: rotate(-24deg);
 }
 
-/* তারা (Stars) অ্যানিমেশন স্টাইল */
-.star {
-  position: absolute;
-  pointer-events: none;
-  z-index: 8;
-  animation: starBurst ease-out forwards;
+.tulip .petal:nth-child(2) {
+    right: 10%;
+    transform: rotate(24deg);
 }
 
-.bg-twinkle {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #fff, 0 0 15px #ffd166;
-  pointer-events: none;
-  animation: twinkle 2s infinite alternate ease-in-out;
+.tulip .petal:nth-child(3) {
+    left: 28%;
+    width: 44%;
+    height: 69%;
+    z-index: 2;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(140deg, var(--light), var(--dark));
 }
 
-/* কী-ফ্রেম অ্যানিমেশন */
-@keyframes sway {
-  from { transform: rotate(-2.5deg); }
-  to { transform: rotate(2.5deg); }
+/* Roses */
+
+.rose .petal {
+    left: 50%;
+    top: 50%;
+    width: 42%;
+    height: 48%;
+    background: linear-gradient(145deg, var(--light), var(--dark));
+    border: 1px solid #ffffff25;
+    border-radius: 60% 75% 50% 45%;
+    transform-origin: center bottom;
+    transform:
+        translate(-50%, -100%)
+        rotate(var(--angle));
+}
+
+.rose .petal.inner {
+    width: 30%;
+    height: 34%;
+    background: linear-gradient(145deg, var(--dark), var(--light));
+}
+
+.rose .center {
+    position: absolute;
+    width: 25%;
+    height: 25%;
+    top: 37.5%;
+    left: 37.5%;
+    border-radius: 50%;
+    background: var(--dark);
+    box-shadow: inset 0 0 6px #7c244c66;
+}
+
+/* Lilies */
+
+.lily .petal {
+    width: 29%;
+    height: 52%;
+    left: 50%;
+    top: 50%;
+    border-radius: 90% 10% 70% 30%;
+    background: linear-gradient(
+        to top,
+        var(--dark),
+        var(--light) 65%,
+        #fffafc
+    );
+    transform-origin: center bottom;
+    transform:
+        translate(-50%, -100%)
+        rotate(var(--angle));
+}
+
+.lily .center {
+    position: absolute;
+    top: 43%;
+    left: 43%;
+    width: 14%;
+    height: 14%;
+    border-radius: 50%;
+    background: #e2b452;
+    box-shadow: 0 0 8px #edc78b;
+}
+
+/* Small decorative flowers */
+
+.baby-flower {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fffafa;
+    box-shadow:
+        7px 5px 0 #ffffff,
+        -7px 5px 0 #fff7fa,
+        0 -7px 0 #fffafa,
+        0 4px 0 2px #f4d6e3;
+}
+
+/* Bouquet Wrapping */
+
+.paper-front {
+    position: absolute;
+    z-index: 3;
+    top: 47%;
+    left: 8%;
+    width: 84%;
+    height: 48%;
+    background: linear-gradient(
+        145deg,
+        #fdf1e8,
+        #efd6da 55%,
+        #d9a9bd
+    );
+    clip-path: polygon(
+        0 0, 48% 22%, 100% 0,
+        65% 100%, 35% 100%
+    );
+}
+
+.paper-fold {
+    position: absolute;
+    z-index: 4;
+    top: 47%;
+    left: 8%;
+    width: 84%;
+    height: 48%;
+    background: linear-gradient(
+        115deg, #e1afc0, #f9dce6 55%, #f3c5d6
+    );
+    clip-path: polygon(
+        100% 0, 35% 100%, 65% 100%
+    );
+}
+
+/* Ribbon */
+
+.ribbon {
+    position: absolute;
+    z-index: 5;
+    top: 77%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95px;
+    height: 45px;
+}
+
+.bow-left,
+.bow-right {
+    position: absolute;
+    top: 0;
+    width: 43px;
+    height: 30px;
+    background: linear-gradient(135deg, #cb668a, #ec9bb7);
+    border-radius: 50% 15% 15% 50%;
+}
+
+.bow-left {
+    left: 5px;
+    transform: rotate(20deg);
+}
+
+.bow-right {
+    right: 5px;
+    transform: rotate(-20deg) scaleX(-1);
+}
+
+.bow-center {
+    position: absolute;
+    width: 18px;
+    height: 22px;
+    top: 7px;
+    left: 39px;
+    background: #b9547b;
+    border-radius: 6px;
+}
+
+.ribbon-tail {
+    position: absolute;
+    top: 24px;
+    width: 19px;
+    height: 59px;
+    background: linear-gradient(#d87598, #eba1ba);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+    transform-origin: top;
+}
+
+.ribbon-tail.left {
+    left: 39px;
+    transform: rotate(25deg);
+}
+
+.ribbon-tail.right {
+    right: 39px;
+    transform: rotate(-25deg);
+}
+
+/* Sparkle effects */
+
+.sparkles {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    color: var(--color);
+    font-size: var(--size);
+    animation: sparkleBurst 1.5s ease-out forwards;
+    animation-delay: var(--delay);
+    opacity: 0;
+}
+
+@keyframes sparkleBurst {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(var(--move-x), var(--move-y))
+            rotate(180deg)
+            scale(0.2);
+
+        opacity: 0;
+    }
+}
+
+/* Buttons */
+
+.tap-hint {
+    font-size: 13px;
+    color: #b6748d;
+    margin: 4px 0 24px;
+    animation: pulse 2s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 0.7; }
-  50% { transform: scale(1.06); opacity: 1; }
+    50% {
+        opacity: 0.4;
+    }
 }
 
-@keyframes starBurst {
-  0% {
-    transform: translate(0, 0) scale(0.3) rotate(0deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(360deg);
+.gift-button {
+    padding: 15px 32px;
+    background: linear-gradient(135deg, #d76c95, #bd527e);
+    border: 1px solid #ffffff70;
+    color: white;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 8px 30px #ce67954d;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.gift-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #ce679560;
+}
+
+.gift-button:active {
+    transform: scale(.95);
+}
+
+/* Letter */
+
+.letter-modal {
+    position: fixed;
+    inset: 0;
+    width: min(90%, 400px);
+    max-height: 85svh;
+    margin: auto;
+    border: none;
+    background: transparent;
+    overflow: visible;
+    color: #87516a;
+}
+
+.letter-modal::backdrop {
+    background: #68344c65;
+    backdrop-filter: blur(7px);
+}
+
+.letter {
+    position: relative;
+    padding: 38px 28px;
+    border-radius: 10px;
+    max-height: 85svh;
+    overflow-y: auto;
+    background: #fffaf4;
+    border: 1px solid #edcbd7;
+    box-shadow: 0 20px 80px #70213a40;
+}
+
+.letter-modal[open] .letter {
+    animation: letterPop .6s cubic-bezier(.2, 1.4, .5, 1);
+}
+
+@keyframes letterPop {
+    from {
+        opacity: 0;
+        transform: translateY(70px) scale(.6) rotate(-6deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: #ad7189;
+    font-size: 28px;
+}
+
+.letter-decoration {
+    font-size: 42px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.letter h2 {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #b2577d;
+}
+
+.letter-message {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.letter-message p {
+    margin-bottom: 15px;
+}
+
+.signature {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    text-align: right;
+    color: #b2577d;
+    font-size: 18px;
+}
+
+/* Floating background particles */
+
+.background-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: #d886a5;
     opacity: 0;
-  }
+    animation: particleFloat var(--duration) linear infinite;
+    animation-delay: var(--delay);
 }
 
-@keyframes twinkle {
-  0% { opacity: 0.2; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1.4); }
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20%, 70% {
+        opacity: .25;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
